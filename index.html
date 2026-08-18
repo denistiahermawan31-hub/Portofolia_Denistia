@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Denistia Hermawan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to right, #e0c3fc, #f9f9ff);
+            color: #444;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: rgba(120, 90, 160, 0.95);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover { color: #ffd6ff; }
+
+        section {
+            padding: 70px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5e4b8b;
+            margin-bottom: 30px;
+        }
+
+        /* Menggunakan warna Medium Soft Purple (#eae0fa) yang lebih kelihatan ungunya */
+        .card {
+            background: #eae0fa;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(123, 95, 199, 0.1);
+            margin-bottom: 25px;
+            transition: 0.3s ease;
+        }
+
+        /* Efek hover menetap (tidak berubah warna background) */
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+            padding-bottom: 40px;
+        }
+
+        .foto-profil {
+         width: 150px;
+         height: 150px;
+         border-radius: 50%;
+         object-fit: cover;
+         object-position: center 41%; 
+         transition: all 0.2s ease-in-out;
+         cursor: pointer;
+         border: 4px solid transparent; 
+         background-color: #f0f0f0;    
+}
+
+        .foto-profil:hover, .foto-profil:active {
+            border: 4px solid #7b5fc7; 
+            box-shadow: 0 0 12px rgba(123, 95, 199, 0.6); 
+        }
+
+        #home h1 { 
+            font-size: 1.8rem; 
+            color: #5e4b8b; 
+            margin-top: 15px;
+            margin-bottom: 5px; 
+        }
+        
+        .badge { 
+            background: #f3ebff;
+            color: #7b5fc7;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item h4 { 
+            color: #7b5fc7; 
+            margin-bottom: 8px; 
+            font-size: 1.1rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #5e4b8b;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-weight: bold;
+        }
+
+        .social-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .social-card.github:hover { background-color: #333; }
+        .social-card.linkedin:hover { background-color: #0077b5; }
+        .social-card.instagram:hover { background-color: #e4405f; }
+
+        /* Garis pembatas riwayat pendidikan */
+        .item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #d4c4f0;
+        }
+        .item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .item h4 {
+            color: #7b5fc7;
+            margin-bottom: 5px;
+        }
+
+        /* Garis vertikal di list pengalaman */
+        .pengalaman-item {
+            padding-left: 15px;
+            border-left: 3px solid #7b5fc7;
+            margin-bottom: 25px;
+        }
+        .pengalaman-item:last-child {
+            margin-bottom: 0;
+        }
+        .pengalaman-item h4 {
+            color: #5e4b8b;
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+
+        .container-karya {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card-karya {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: left;
+            border-left: 4px solid #7b5fc7;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card-karya h3 { color: #5e4b8b; margin-bottom: 10px; }
+        .card-karya p { font-size: 0.95rem; line-height: 1.5; }
+
+        .card-karya:hover { 
+            background: #f3ebff;
+            transform: translateX(10px);
+        }
+
+        /* Responsive Breakpoint untuk layar HP */
+        @media (max-width: 768px) {
+            #home h1 { font-size: 1.5rem; }
+            nav { padding: 10px; }
+            nav a { margin: 5px; font-size: 0.85rem; }
+            section { padding: 50px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#profil">Profil</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#riwayat">Pendidikan</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#karya">Karya</a>
+    </nav>
+
+    <section id="home">
+        <img src="https://i.ibb.co.com/1J9YWzSW/denistia13.jpg" alt="Foto Portofolio Denistia" class="foto-profil">
+        <h1>Denistia Hermawan</h1>
+        <div style="margin-top: 5px;">
+            <span class="badge">PPLG Student</span>
+            <span class="badge">SMKN 1 Ciamis</span>
+        </div>
+    </section>
+
+    <section id="profil">
+        <h2>Profil Singkat</h2>
+        <div class="card" style="text-align: center;">
+            <p>Halo👋 Saya adalah siswa SMK jurusan <b>Pengembangan Perangkat Lunak dan Gim (PPLG)</b> yang fokus pada pengembangan web dan pemrograman. Saat ini, saya aktif mengasah keterampilan dalam <b>HTML, CSS, JavaScript, dan Python</b> melalui pembangunan berbagai proyek mandiri. Saya memiliki ketertarikan besar pada pemecahan masalah (problem-solving) dan selalu antusias untuk mempelajari teknologi baru guna menciptakan solusi digital yang efisien</p>
+        </div>
+    </section>
+
+    <section id="pengalaman">
+        <h2>Pengalaman</h2>
+        <div class="card">
+             <div class="pengalaman-item">
+                 <h4>SoloLearn HTML & CSS Course</h4>
+                 <p>Mengikuti kelas pemrograman web dasar di platform SoloLearn untuk mendalami struktur HTML dan styling menggunakan CSS. Saat ini telah berhasil menyelesaikan kelas dan memperoleh sertifikat resmi untuk kompetensi HTML.</p>
+             </div> 
+             <div class="pengalaman-item">
+                 <h4>Digdaya X Hackathon</h4>
+                 <p>Berpartisipasi dalam ajang kompetisi coding (Hackathon) untuk memecahkan masalah melalui solusi digital. Dalam kegiatan ini, saya berfokus pada penerapan struktur kode yang bersih (clean code) dan efisien guna memastikan program dapat berjalan dengan optimal.</p>
+             </div> 
+             <div class="pengalaman-item">
+                 <h4>METC Roadshow</h4>
+                 <p>Mengikuti rangkaian roadshow teknologi yang membahas perkembangan industri digital. Melalui kegiatan ini, saya memperluas wawasan mengenai dinamika dunia kerja modern dan implementasi teknologi Artificial Intelligence (AI) di berbagai sektor.</p>
+             </div>
+        </div>
+    </section>
+
+    <section id="riwayat">
+        <h2><i class="fas fa-graduation-cap"></i> Riwayat Pendidikan</h2>
+        <div class="card">
+            <div class="item">
+                <h4>SMK Negeri 1 Ciamis</h4>
+                <p>Jl. Jend. Sudirman No. 269, Ciamis, Jawa Barat (Sekarang)</p>
+            </div>
+            
+            <div class="item">
+                <h4>SMP Negeri 2 Ciamis</h4>
+                <p> Jl. Jendral Sudirman No.241, Ciamis, Jawa Barat (Lulus 2025)</p>
+            </div>
+
+            <div class="item">
+                <h4>SD Negeri 1 Kujang</h4>
+                <p>Dusun Cibodas, Desa Kujang, Cikoneng, Ciamis, Jawa Barat (Lulus 2022)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2>📍 Alamat & Kontak</h2>
+        <div class="contact-grid">
+            <div class="card contact-item">
+                <h4>🏠 Alamat Domisili</h4>
+                <p>Dusun Cantigi RT/RW 001/013 Desa Kujang, Kecamatan Cikoneng, Kabupaten Ciamis, Provinsi Jawa Barat</p>
+            </div>
+            <div class="card contact-item">
+                <h4>📧 Kontak & Email</h4>
+                <p>denistia.hermawan@gmail.com</p>
+                <p style="margin-top: 5px;">No. HP: 085624273949</p>
+            </div>
+        </div>
+        
+        <div class="social-grid">
+            <a href="https://github.com/denistiahermawan31-hub" class="social-card github">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/denistiahermawan" class="social-card linkedin">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </a>
+
+            <a href="https://instagram.com/dnistiaa_" class="social-card instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="karya">
+        <h2>💻 Hasil Karya</h2>
+        <div class="container-karya">
+            <div class="card-karya">
+                <h3>Project Latihan C++</h3>
+                <p>Latihan bikin logika buat input nama barang, hitung harga belanjaan, dapet diskon otomatis, sampai munculin uang kembaliannya. Belajarnya pakai Borland sama VS Code</p>
+            </div>
+            <div class="card-karya">
+                <h3>Coding Kreatif (Python)</h3>
+                <p>Iseng-iseng ngulik Python buat bikin animasi teks lagu berjalan (lyrics scroll) sama gambar pola simpel kayak love pakai kode</p>
+            </div>
+            <div class="card-karya">
+                <h3>Kalkulator Web (HTML)</h3>
+                <p>Belajar nyusun struktur tombol dan angka pakai HTML buat bikin tampilan kalkulator yang bisa jalan di browser</p>
+            </div>
+            <div class="card-karya">
+                <h3>Alat Hitung Matematika</h3>
+                <p>Coba-coba bikin program buat bantu hitung rumus trigonometri (Sin, Cos, Tan) biar pengerjaannya lebih cepet dan nggak manual lagi</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

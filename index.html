@@ -58,7 +58,6 @@
             margin-bottom: 30px;
         }
 
-        /* Menggunakan warna Medium Soft Purple (#eae0fa) yang lebih kelihatan ungunya */
         .card {
             background: #eae0fa;
             padding: 30px;
@@ -68,7 +67,6 @@
             transition: 0.3s ease;
         }
 
-        /* Efek hover menetap (tidak berubah warna background) */
         .card:hover {
             transform: translateY(-5px);
         }
@@ -165,7 +163,6 @@
         .social-card.linkedin:hover { background-color: #0077b5; }
         .social-card.instagram:hover { background-color: #e4405f; }
 
-        /* Garis pembatas riwayat pendidikan */
         .item {
             margin-bottom: 20px;
             padding-bottom: 15px;
@@ -180,8 +177,7 @@
             color: #7b5fc7;
             margin-bottom: 5px;
         }
-
-        /* Garis vertikal di list pengalaman */
+        
         .pengalaman-item {
             padding-left: 15px;
             border-left: 3px solid #7b5fc7;
@@ -220,7 +216,6 @@
             transform: translateX(10px);
         }
 
-        /* Responsive Breakpoint untuk layar HP */
         @media (max-width: 768px) {
             #home h1 { font-size: 1.5rem; }
             nav { padding: 10px; }
@@ -244,7 +239,7 @@
         <img src="https://i.ibb.co.com/1J9YWzSW/denistia13.jpg" alt="Foto Portofolio Denistia" class="foto-profil">
         <h1>Denistia Hermawan</h1>
         <div style="margin-top: 5px;">
-            <span class="badge">PPLG Student</span>
+            <span class="badge">RPL Student</span>
             <span class="badge">SMKN 1 Ciamis</span>
         </div>
     </section>
@@ -252,7 +247,7 @@
     <section id="profil">
         <h2>Profil Singkat</h2>
         <div class="card" style="text-align: center;">
-            <p>Halo👋 Saya adalah siswa SMK jurusan <b>Pengembangan Perangkat Lunak dan Gim (PPLG)</b> yang fokus pada pengembangan web dan pemrograman. Saat ini, saya aktif mengasah keterampilan dalam <b>HTML, CSS, JavaScript, dan Python</b> melalui pembangunan berbagai proyek mandiri. Saya memiliki ketertarikan besar pada pemecahan masalah (problem-solving) dan selalu antusias untuk mempelajari teknologi baru guna menciptakan solusi digital yang efisien</p>
+            <p>Halo👋 Saya adalah seorang siswa <b>Rekayasa Perangkat Lunak (RPL)</b> yang berfokus pada pengembangan <b>Aplikasi Web dan Mobile</b>. Saya memiliki minat mendalam dalam merancang serta membangun perangkat lunak yang interaktif, responsif, dan mudah digunakan. Terbiasa mengasah kemampuan <i>problem-solving</i> dan logika berpikir untuk menyelesaikan berbagai tantangan teknis, saya selalu antusias mempelajari teknologi baru guna menciptakan solusi digital yang efisien, inovatif, dan berdampak nyata.</p>
         </div>
     </section>
 
@@ -260,9 +255,14 @@
         <h2>Pengalaman</h2>
         <div class="card">
              <div class="pengalaman-item">
-                 <h4>SoloLearn HTML & CSS Course</h4>
-                 <p>Mengikuti kelas pemrograman web dasar di platform SoloLearn untuk mendalami struktur HTML dan styling menggunakan CSS. Saat ini telah berhasil menyelesaikan kelas dan memperoleh sertifikat resmi untuk kompetensi HTML.</p>
+                 <h4>SoloLearn HTML Course</h4>
+                 <p>Mengikuti kelas pemrograman web dasar di platform SoloLearn untuk mendalami struktur HTML. Telah berhasil menyelesaikan kelas dan memperoleh sertifikat resmi untuk kompetensi HTML.</p>
              </div> 
+             <div>
+                <div class="pengalaman-item">
+                    <h4>Sololearn CSS Course</h4>
+                    <p>Mengikuti kelas pemrograman web dasar di platform SoloLearn untuk mendalami pemformatan dan styling tampilan web. Telah berhasil menyelesaikan kelas dan memperoleh sertifikat resmi untuk kompetensi CSS.</p>
+                </div>
              <div class="pengalaman-item">
                  <h4>Digdaya X Hackathon</h4>
                  <p>Berpartisipasi dalam ajang kompetisi coding (Hackathon) untuk memecahkan masalah melalui solusi digital. Dalam kegiatan ini, saya berfokus pada penerapan struktur kode yang bersih (clean code) dan efisien guna memastikan program dapat berjalan dengan optimal.</p>
@@ -270,6 +270,12 @@
              <div class="pengalaman-item">
                  <h4>METC Roadshow</h4>
                  <p>Mengikuti rangkaian roadshow teknologi yang membahas perkembangan industri digital. Melalui kegiatan ini, saya memperluas wawasan mengenai dinamika dunia kerja modern dan implementasi teknologi Artificial Intelligence (AI) di berbagai sektor.</p>
+             </div>
+             <div>
+                <div class="pengalaman-item">
+                    <h4>AI Ready ASEAN - Certificate of Completion</h4>
+                    <p>Menyelesaikan 12 jam modul pembelajaran AI melalui platform AI Ready ASEAN. Program ini mengasah pemahaman mendalam mengenai konsep dasar <i>Artificial Intelligence</i>, etika teknologi, dan kesiapan keterampilan digital berskala internasional.</p>
+                </div>
              </div>
         </div>
     </section>
@@ -342,8 +348,16 @@
                 <p>Belajar nyusun struktur tombol dan angka pakai HTML buat bikin tampilan kalkulator yang bisa jalan di browser</p>
             </div>
             <div class="card-karya">
-                <h3>Alat Hitung Matematika</h3>
-                <p>Coba-coba bikin program buat bantu hitung rumus trigonometri (Sin, Cos, Tan) biar pengerjaannya lebih cepet dan nggak manual lagi</p>
+                 <h3>Alat Hitung Matematika</h3>
+                 <p>Coba-coba bikin program buat bantu hitung rumus trigonometri (Sin, Cos, Tan) biar pengerjaannya lebih cepet dan nggak manual lagi</p>
+            </div>
+            <div class="card-karya">
+                 <h3>Website Galeri Kenangan SMP</h3>
+                 <p>Pengembangan website interaktif berbasisi web untuk mengabadikan momen dan kenangan sekolah. Berisi galeri foto bersama wali kelas, kegiatan kelas, serta momen kebersamaan lainnya yang tersusun rapi.</p>
+            </div>
+            <div class="card-karya">
+                <h3>Aplikasi Web Manajemen Tabungan & Keuangan</h3>
+                <p>Pengembangan aplikasi web iteraktif dengan sistem autentikasi (login/sandi) untuk mengelola keuangan pribadi. Dilengkapi fitur kalkulasi saldo otomatis, pencatatan pemasukan dan pengeluaran, serta keterangan transaksi dengan tanggal.</p>
             </div>
         </div>
     </section>
